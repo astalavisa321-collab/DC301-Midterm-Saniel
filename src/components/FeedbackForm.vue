@@ -1,9 +1,9 @@
 <script setup>
 import { ref } from 'vue'
 
-const emit = defineEmits(['feedback-submitted'])
+const emit = defineEmits(['submitFeedback'])
 
-const studentName = ref('')
+const name = ref('')
 const studentId = ref('')
 const email = ref('')
 const course = ref('')
@@ -11,9 +11,9 @@ const rating = ref('')
 const recommendation = ref(false)
 const feedback = ref('')
 
-const submitForm = () => {
-  emit('feedback-submitted', {
-    name: studentName.value,
+function submitFeedback() {
+  emit('submitFeedback', {
+    name: name.value,
     studentId: studentId.value,
     email: email.value,
     course: course.value,
@@ -25,75 +25,95 @@ const submitForm = () => {
 </script>
 
 <template>
-  <form @submit.prevent="submitForm">
+  <form @submit.prevent="submitFeedback">
 
-    <div>
-      <label>Student Name:</label>
-      <input v-model="studentName" type="text" required>
-    </div>
+    <input
+      v-model="name"
+      type="text"
+      placeholder="Enter student name"
+      required
+    />
+    <br>
 
-    <div>
-      <label>Student ID:</label>
-      <input v-model="studentId" type="text" required>
-    </div>
+    <input
+      v-model="studentId"
+      type="text"
+      placeholder="Enter student ID"
+      required
+    />
+    <br>
 
-    <div>
-      <label>Email:</label>
-      <input v-model="email" type="email" required>
-    </div>
+    <input
+      v-model="email"
+      type="email"
+      placeholder="Enter email"
+      required
+    />
+    <br>
 
-    <div>
-      <label>Course:</label>
-      <select v-model="course" required>
-        <option value="">Select Course</option>
-        <option value="BSIT">BSIT</option>
-        <option value="BCS">BCS</option>
-        <option value="BSIS">BSIS</option>
-      </select>
-    </div>
+    <label for="course">Course:</label>
 
-    <div>
-      <label>Rating:</label>
+    <select v-model="course">
+      <option>BSIT</option>
+      <option>BSCS</option>
+      <option>BSIS</option>
+    </select>
 
-      <label>
-        <input v-model="rating" type="radio" value="1" required>
-        1
-      </label>
+    <br>
 
-      <label>
-        <input v-model="rating" type="radio" value="2">
-        2
-      </label>
+    <label>Rating:</label>
 
-      <label>
-        <input v-model="rating" type="radio" value="3">
-        3
-      </label>
+    <input
+      v-model="rating"
+      type="radio"
+      value="1"
+    /> 1
 
-      <label>
-        <input v-model="rating" type="radio" value="4">
-        4
-      </label>
+    <input
+      v-model="rating"
+      type="radio"
+      value="2"
+    /> 2
 
-      <label>
-        <input v-model="rating" type="radio" value="5">
-        5
-      </label>
-    </div>
+    <input
+      v-model="rating"
+      type="radio"
+      value="3"
+    /> 3
 
-    <div>
-      <label>
-        <input v-model="recommendation" type="checkbox">
-        I recommend this course to other students.
-      </label>
-    </div>
+    <input
+      v-model="rating"
+      type="radio"
+      value="4"
+    /> 4
 
-    <div>
-      <label>Feedback:</label>
-      <textarea v-model="feedback" required></textarea>
-    </div>
+    <input
+      v-model="rating"
+      type="radio"
+      value="5"
+    /> 5
 
-    <button type="submit">Submit</button>
+    <br><br>
+
+    <input
+      v-model="recommendation"
+      type="checkbox"
+    />
+
+    Would you recommend this course?
+
+    <br>
+
+    <textarea
+      v-model="feedback"
+      placeholder="Enter your feedback"
+    ></textarea>
+
+    <br><br>
+
+    <button type="submit">
+      Submit Feedback
+    </button>
 
   </form>
 </template>

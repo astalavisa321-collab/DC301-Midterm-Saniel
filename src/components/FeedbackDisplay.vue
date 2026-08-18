@@ -1,25 +1,19 @@
 <script setup>
-defineProps({
-  feedback: {
-    type: Object,
-    default: null
-  }
-})
+import FeedbackForm from './FeedbackForm.vue'
+
+function receiveFeedback(feedback) {
+  console.log(feedback.name)
+  console.log(feedback.studentId)
+  console.log(feedback.email)
+  console.log(feedback.course)
+  console.log(feedback.rating)
+  console.log(feedback.recommendation)
+  console.log(feedback.feedback)
+}
 </script>
 
 <template>
-  <div v-if="feedback">
-    <h2>Submitted Feedback</h2>
-
-    <p>Name: {{ feedback.name }}</p>
-    <p>Student ID: {{ feedback.studentId }}</p>
-    <p>Email: {{ feedback.email }}</p>
-    <p>Course: {{ feedback.course }}</p>
-    <p>Rating: {{ feedback.rating }}</p>
-    <p>
-      Recommendation:
-      {{ feedback.recommendation ? 'Yes' : 'No' }}
-    </p>
-    <p>Feedback: {{ feedback.feedback }}</p>
-  </div>
+  <FeedbackForm
+    @submitFeedback="receiveFeedback"
+  />
 </template>
