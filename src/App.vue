@@ -1,9 +1,21 @@
 <script setup>
-import FeedbackDisplay from './components/FeedbackDisplay.vue'
+import { ref } from 'vue'
+import StudentForm from './components/StudentForm.vue'
+import StudentDisplay from './components/StudentDisplay.vue'
+
+const student = ref(null)
+
+function receiveStudent(studentData) {
+  student.value = studentData
+}
 </script>
 
 <template>
-  <h1>Student Feedback System</h1>
+  <div>
+    <h1>Student Information System</h1>
 
-  <FeedbackDisplay />
+    <StudentForm @student-submitted="receiveStudent" />
+
+    <StudentDisplay :student="student" />
+  </div>
 </template>

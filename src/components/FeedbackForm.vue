@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 
-const emit = defineEmits(['submitFeedback'])
+const props = defineProps(['submitFeedback'])
 
 const name = ref('')
 const studentId = ref('')
@@ -12,7 +12,7 @@ const recommendation = ref(false)
 const feedback = ref('')
 
 function submitFeedback() {
-  emit('submitFeedback', {
+  props('submitFeedback', {
     name: name.value,
     studentId: studentId.value,
     email: email.value,
