@@ -1,8 +1,10 @@
 import {createRouter, createWebHistory } from 'vue-router'
 
 import Home from '../views/Home.vue'
-import About from '../views/About.vue'
-import Contact from '../views/Contact.vue'
+import Products from '../views/Products.vue'
+import Basket from '../views/Basket.vue'
+import Orders from '../views/Orders.vue'
+
 
 const routes = [
 
@@ -12,14 +14,19 @@ const routes = [
     component: Home
     },
     {
-    path: '/about',
-    name: 'About',
-    component: About
+    path: '/products',
+    name: 'Products',
+    component: Products
     },
     {
-    path: '/contact',
-    name: 'Contact',
-    component: Contact
+    path: '/Basket',
+    name: 'Basket',
+    component: Basket
+    },
+    {
+    path: '/Orders',
+    name: 'Orders',
+    component: Orders
     }
 ]
 const router = createRouter({

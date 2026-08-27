@@ -2,8 +2,9 @@
   <div>
     <nav>
       <RouterLink to="/">Home</RouterLink>
-      <RouterLink to="/about">About</RouterLink>
-      <RouterLink to="/contact">Contact</RouterLink>
+      <RouterLink to="/Products">Products</RouterLink>
+      <RouterLink to="/Orders">Orders</RouterLink>
+      <RouterLink to="/Basket">Basket</RouterLink>
 
     </nav>
     <br>
