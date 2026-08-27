@@ -1,21 +1,12 @@
-<script setup>
-import { ref } from 'vue'
-import StudentForm from './components/StudentForm.vue'
-import StudentDisplay from './components/StudentDisplay.vue'
-
-const student = ref(null)
-
-function receiveStudent(studentData) {
-  student.value = studentData
-}
-</script>
-
 <template>
   <div>
-    <h1>Student Information System</h1>
+    <nav>
+      <RouterLink to="/">Home</RouterLink>
+      <RouterLink to="/about">About</RouterLink>
+      <RouterLink to="/contact">Contact</RouterLink>
 
-    <StudentForm @student-submitted="receiveStudent" />
-
-    <StudentDisplay :student="student" />
+    </nav>
+    <br>
+    <RouterView/>
   </div>
 </template>
